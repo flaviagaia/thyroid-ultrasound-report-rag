@@ -1,0 +1,33 @@
+{
+  "recommended_public_dataset": {
+    "name": "Thyroid Ultrasound-Image Dataset (PERSIAN cohort / TIRADS features in XML)",
+    "why_it_was_chosen": [
+      "contains thyroid ultrasound images with expert-provided ACR TIRADS features",
+      "supports structured report drafting better than image-only segmentation datasets",
+      "well aligned with a RAG + report generation workflow"
+    ],
+    "references": [
+      {
+        "label": "Thyroid Ultrasound-Image Dataset",
+        "url": "https://journals.sagepub.com/doi/10.3233/SHTI220482"
+      },
+      {
+        "label": "ACR TI-RADS overview",
+        "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/TI-RADS"
+      }
+    ]
+  },
+  "upgrade_path": {
+    "datasets": [
+      {
+        "name": "TN3K",
+        "note": "stronger for thyroid nodule image segmentation and future multimodal retrieval"
+      },
+      {
+        "name": "DDTI",
+        "note": "smaller ultrasound dataset with expert annotation, useful for imaging-side experiments"
+      }
+    ]
+  },
+  "runtime_note": "This repository uses a local thyroid ultrasound sample corpus inspired by public TIRADS-style datasets so the full stack remains reproducible."
+}
