@@ -41,6 +41,20 @@ class ThyroidUltrasoundReportRAGTests(unittest.TestCase):
         self.assertIn("TR5", result["draft_report"]["impression"])
         self.assertGreaterEqual(result["retrieved_count"], 1)
 
+    def test_pipeline_rejects_invalid_feature_values(self) -> None:
+        with self.assertRaises(ValueError):
+            self.pipeline.run(
+                indication="Palpable thyroid nodule",
+                laterality="right",
+                location="mid pole",
+                max_size_mm=22,
+                composition="invalid_value",
+                echogenicity="hypoechoic",
+                shape="wider_than_tall",
+                margin="smooth_or_ill_defined",
+                echogenic_foci="punctate_echogenic_foci",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

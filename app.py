@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 from src.pipeline import ThyroidUltrasoundReportRAGPipeline
+from src.tirads import CompositionValue, EchogenicFociValue, EchogenicityValue, MarginValue, ShapeValue
 
 
 app = FastAPI(title="Thyroid Ultrasound Report RAG")
@@ -15,11 +16,11 @@ class DraftRequest(BaseModel):
     laterality: str
     location: str
     max_size_mm: int = Field(..., ge=1, le=100)
-    composition: str
-    echogenicity: str
-    shape: str
-    margin: str
-    echogenic_foci: str
+    composition: CompositionValue
+    echogenicity: EchogenicityValue
+    shape: ShapeValue
+    margin: MarginValue
+    echogenic_foci: EchogenicFociValue
     extra_notes: str = ""
     top_k: int = Field(default=5, ge=1, le=10)
 

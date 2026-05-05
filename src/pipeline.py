@@ -5,7 +5,17 @@ from pathlib import Path
 from .data_factory import build_case_corpus, build_knowledge_base, write_public_dataset_reference
 from .generation import generate_report
 from .retrieval import ThyroidRetriever
-from .tirads import calculate_tirads_points, points_to_category, recommendation_from_category
+from .tirads import (
+    COMPOSITION_POINTS,
+    ECHOGENICITY_POINTS,
+    ECHO_FOCI_POINTS,
+    MARGIN_POINTS,
+    SHAPE_POINTS,
+    calculate_tirads_points,
+    points_to_category,
+    recommendation_from_category,
+    validate_feature_value,
+)
 
 
 DISPLAY = {
@@ -60,6 +70,12 @@ class ThyroidUltrasoundReportRAGPipeline:
         extra_notes: str = "",
         top_k: int = 5,
     ) -> dict:
+        validate_feature_value("composition", composition, set(COMPOSITION_POINTS))
+        validate_feature_value("echogenicity", echogenicity, set(ECHOGENICITY_POINTS))
+        validate_feature_value("shape", shape, set(SHAPE_POINTS))
+        validate_feature_value("margin", margin, set(MARGIN_POINTS))
+        validate_feature_value("echogenic_foci", echogenic_foci, set(ECHO_FOCI_POINTS))
+
         tirads_points = calculate_tirads_points(
             composition=composition,
             echogenicity=echogenicity,

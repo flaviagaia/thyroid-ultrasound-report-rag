@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 
 COMPOSITION_POINTS = {
     "cystic_or_spongiform": 0,
@@ -31,6 +33,23 @@ ECHO_FOCI_POINTS = {
     "peripheral_rim_calcifications": 2,
     "punctate_echogenic_foci": 3,
 }
+
+CompositionValue = Literal["cystic_or_spongiform", "mixed_cystic_solid", "solid_or_almost_solid"]
+EchogenicityValue = Literal["anechoic", "hyperechoic_or_isoechoic", "hypoechoic", "very_hypoechoic"]
+ShapeValue = Literal["wider_than_tall", "taller_than_wide"]
+MarginValue = Literal["smooth_or_ill_defined", "lobulated_or_irregular", "extrathyroidal_extension"]
+EchogenicFociValue = Literal[
+    "none_or_large_comet_tail",
+    "macrocalcifications",
+    "peripheral_rim_calcifications",
+    "punctate_echogenic_foci",
+]
+
+
+def validate_feature_value(name: str, value: str, allowed_values: set[str]) -> None:
+    if value not in allowed_values:
+        allowed_list = ", ".join(sorted(allowed_values))
+        raise ValueError(f"Invalid value for {name}: {value}. Allowed values: {allowed_list}.")
 
 
 def calculate_tirads_points(
