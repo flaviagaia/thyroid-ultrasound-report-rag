@@ -86,7 +86,7 @@ Este repositório **não distribui a base pública completa**. Em vez disso, ele
 - permitir execução imediata no GitHub;
 - preservar reprodutibilidade completa do pipeline.
 
-O mapeamento da base pública recomendada está documentado em [public_dataset_reference.json](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/data/raw/public_dataset_reference.json).
+O mapeamento da base pública recomendada está documentado em [public_dataset_reference.json](data/raw/public_dataset_reference.json).
 
 ---
 
@@ -134,7 +134,7 @@ Essa escolha é importante porque aproxima o projeto de um fluxo real de ultrass
 - o pipeline transforma isso em categoria e texto clínico.
 
 #### 2. Motor TI-RADS determinístico
-Arquivo principal: [tirads.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/src/tirads.py)
+Arquivo principal: [tirads.py](src/tirads.py)
 
 Essa camada implementa:
 - mapeamento atributo -> pontos;
@@ -158,7 +158,7 @@ Isso torna a parte mais sensível do raciocínio:
 Esse ponto é muito forte em saúde, porque reduz a necessidade de delegar ao modelo generativo uma decisão que pode ser tratada por regra clínica explícita.
 
 #### 3. Corpus clínico local e knowledge base
-Arquivo principal: [data_factory.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/src/data_factory.py)
+Arquivo principal: [data_factory.py](src/data_factory.py)
 
 Essa camada cria dois conjuntos:
 
@@ -183,7 +183,7 @@ Isso dá ao projeto uma arquitetura híbrida de RAG:
 - **template/guideline retrieval**
 
 #### 4. Camada de retrieval
-Arquivo principal: [retrieval.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/src/retrieval.py)
+Arquivo principal: [retrieval.py](src/retrieval.py)
 
 O índice textual é construído com:
 - `TfidfVectorizer(stop_words="english", ngram_range=(1, 2))`
@@ -220,7 +220,7 @@ Isso permite que a minuta final seja influenciada por:
 - consistência com boas práticas de redação
 
 #### 5. Geração da minuta
-Arquivo principal: [generation.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/src/generation.py)
+Arquivo principal: [generation.py](src/generation.py)
 
 A geração combina:
 - o resultado do motor TI-RADS;
@@ -251,7 +251,7 @@ e também retorna:
 - evidências recuperadas
 
 #### 6. Orquestração
-Arquivo principal: [pipeline.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/src/pipeline.py)
+Arquivo principal: [pipeline.py](src/pipeline.py)
 
 O pipeline:
 1. recebe a entrada estruturada
@@ -352,7 +352,7 @@ Isso torna a minuta:
 ### Interfaces
 
 #### API
-Arquivo: [app.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/app.py)
+Arquivo: [app.py](app.py)
 
 Endpoints:
 - `GET /health`
@@ -377,7 +377,7 @@ Payload esperado:
 ```
 
 #### Streamlit demo
-Arquivo: [streamlit_app.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/streamlit_app.py)
+Arquivo: [streamlit_app.py](streamlit_app.py)
 
 A demo expõe:
 - formulário estruturado do nódulo;
@@ -458,7 +458,7 @@ python3 -m unittest discover -s tests -v
 python3 -m py_compile main.py app.py streamlit_app.py src/tirads.py src/data_factory.py src/retrieval.py src/generation.py src/pipeline.py tests/test_project.py
 ```
 
-Testes cobertos em [test_project.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/tests/test_project.py):
+Testes cobertos em [test_project.py](tests/test_project.py):
 - cálculo de pontuação de caso altamente suspeito;
 - lógica de recomendação por tamanho;
 - coerência da saída do pipeline para caso `TR5`.
@@ -497,12 +497,6 @@ Portanto, este repositório é melhor entendido como:
 
 ---
 
-### Como defender este projeto em entrevista
-Uma síntese forte seria:
-
-> Construí um assistente de laudo de ultrassom de tireoide que combina lógica clínica determinística baseada em ACR TI-RADS com um pipeline de RAG. O sistema recebe os atributos estruturados do nódulo, calcula a pontuação e categoria, recupera casos e templates semelhantes e gera uma minuta de laudo pronta para revisão médica. O MVP é local e reproduzível, mas foi desenhado para evoluir para uma versão multimodal com datasets públicos como TN3K e DDTI.
-
----
 
 ## English
 
@@ -590,7 +584,7 @@ This repository does **not** redistribute the full public dataset. Instead, it u
 - executable out of the box;
 - fully reproducible in GitHub.
 
-The mapping to the recommended public dataset is documented in [public_dataset_reference.json](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/data/raw/public_dataset_reference.json).
+The mapping to the recommended public dataset is documented in [public_dataset_reference.json](data/raw/public_dataset_reference.json).
 
 ---
 
@@ -638,7 +632,7 @@ This is an important design choice because it mirrors realistic ultrasound workf
 - the downstream pipeline converts those attributes into risk classification and reporting text.
 
 #### 2. Deterministic TI-RADS engine
-Primary file: [tirads.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/src/tirads.py)
+Primary file: [tirads.py](src/tirads.py)
 
 This layer implements:
 - feature-to-points mapping;
@@ -662,7 +656,7 @@ That makes the most clinically sensitive reasoning:
 This is particularly strong for healthcare use cases because it avoids delegating structured risk scoring to an unconstrained generative component.
 
 #### 3. Local clinical corpus and knowledge base
-Primary file: [data_factory.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/src/data_factory.py)
+Primary file: [data_factory.py](src/data_factory.py)
 
 This layer creates two groups:
 
@@ -687,7 +681,7 @@ This gives the project a hybrid RAG architecture:
 - **template/guideline retrieval**
 
 #### 4. Retrieval layer
-Primary file: [retrieval.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/src/retrieval.py)
+Primary file: [retrieval.py](src/retrieval.py)
 
 The textual index is built with:
 - `TfidfVectorizer(stop_words="english", ngram_range=(1, 2))`
@@ -724,7 +718,7 @@ This allows the final draft to be informed by:
 - reporting best practices
 
 #### 5. Draft generation layer
-Primary file: [generation.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/src/generation.py)
+Primary file: [generation.py](src/generation.py)
 
 Generation combines:
 - the deterministic TI-RADS result;
@@ -755,7 +749,7 @@ and also returns:
 - supporting evidence
 
 #### 6. Orchestration layer
-Primary file: [pipeline.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/src/pipeline.py)
+Primary file: [pipeline.py](src/pipeline.py)
 
 The pipeline:
 1. accepts structured input
@@ -856,7 +850,7 @@ That makes the draft:
 ### Interfaces
 
 #### API
-File: [app.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/app.py)
+File: [app.py](app.py)
 
 Endpoints:
 - `GET /health`
@@ -881,7 +875,7 @@ Expected payload:
 ```
 
 #### Streamlit demo
-File: [streamlit_app.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/streamlit_app.py)
+File: [streamlit_app.py](streamlit_app.py)
 
 The demo exposes:
 - structured nodule form entry;
@@ -962,7 +956,7 @@ python3 -m unittest discover -s tests -v
 python3 -m py_compile main.py app.py streamlit_app.py src/tirads.py src/data_factory.py src/retrieval.py src/generation.py src/pipeline.py tests/test_project.py
 ```
 
-Tests covered in [test_project.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/thyroid-ultrasound-report-rag/tests/test_project.py):
+Tests covered in [test_project.py](tests/test_project.py):
 - high-risk TI-RADS point calculation;
 - size-threshold recommendation logic;
 - output coherence for a `TR5` example case.
@@ -1001,7 +995,3 @@ So this repository should be understood as:
 
 ---
 
-### How to position this project in an interview
-A strong summary would be:
-
-> I built a thyroid ultrasound reporting assistant that combines deterministic ACR TI-RADS clinical logic with a RAG pipeline. The system takes structured nodule attributes, computes points and category, retrieves similar cases and templates, and generates a report draft ready for physician review. The MVP is fully local and reproducible, but it is designed to evolve toward a multimodal version using public datasets such as TN3K and DDTI.
